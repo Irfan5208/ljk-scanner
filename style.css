@@ -1,0 +1,108 @@
+/* Custom Styles untuk OMR Scanner PG */
+
+.form-input {
+  width: 100%;
+  border-radius: 0.625rem;
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  color: #1e293b;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+/* Radio Pill Jumlah Soal */
+.radio-pill {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.radio-pill input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.radio-pill span {
+  padding: 0.375rem 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background-color: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+  transition: all 0.15s ease;
+}
+
+.radio-pill input[type="radio"]:checked + span {
+  background-color: #4f46e5;
+  color: #ffffff;
+  border-color: #4f46e5;
+  box-shadow: 0 1px 2px rgba(79, 70, 229, 0.25);
+}
+
+/* Sticky Header & Kolom Pertama pada Tabel Matriks */
+#matrixTable thead th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: #f1f5f9;
+}
+
+#matrixTable thead th:first-child {
+  left: 0;
+  z-index: 20;
+}
+
+#matrixTable tbody td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 5;
+}
+
+/* Status Warna Sel Matriks Jawaban */
+.cell-valid {
+  background-color: #ffffff;
+}
+
+.cell-warning {
+  background-color: #fef3c7; /* Kuning lembut untuk '?' */
+}
+
+.cell-warning .answer-cell-input {
+  color: #b45309;
+  font-weight: 800;
+}
+
+.cell-empty {
+  background-color: #f8fafc; /* Abu-abu tipis untuk '-' */
+}
+
+.cell-empty .answer-cell-input {
+  color: #94a3b8;
+}
+
+/* Animasi Toast */
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.toast-enter {
+  animation: toastSlideIn 0.2s ease-out forwards;
+}
